@@ -123,8 +123,9 @@ SECTIONS
 		. = ALIGN(4);
 		_sbss = .;
 		__bss_start__ = .;
-		*(EXCLUDE_FILE(*libTracker.a:*) .bss*)
-		*(EXCLUDE_FILE(*libTracker.a:*) COMMON)
+		/* the USB keyboard host (UsbHost/, UsbKeyboardHost) lives in SRAM_U: SRAM_L is full */
+		*(EXCLUDE_FILE(*libTracker.a:* */UsbHost/*.o */UsbHost/nxp/host/*.o */UsbHost/nxp/host/class/*.o *UsbKeyboardHost.o) .bss*)
+		*(EXCLUDE_FILE(*libTracker.a:* */UsbHost/*.o */UsbHost/nxp/host/*.o */UsbHost/nxp/host/class/*.o *UsbKeyboardHost.o) COMMON)
 		. = ALIGN(4);
 	} > RAM
 

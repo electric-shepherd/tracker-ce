@@ -922,9 +922,19 @@ void _reboot_Teensyduino_(void)
 
 
 
+// USB keyboard host mode (UsbKeyboardHost.cpp): USB0 belongs to the NXP KHCI host
+// driver, so the device ISR and re-init must stay out of the way.
+volatile uint8_t usb_host_mode = 0;
+extern void usb_host_isr(void);
+
 void usb_isr(void)
 {
 	uint8_t status, stat, t;
+
+	if (usb_host_mode) {
+		usb_host_isr();
+		return;
+	}
 
 	//serial_print("isr");
 	//status = USB0_ISTAT;
@@ -1246,6 +1256,8 @@ void usb_init(void)
 void usb_reinit(uint8_t flags)
 {
 	int i;
+
+	if (usb_host_mode) return;
 
 	NVIC_DISABLE_IRQ(IRQ_USBOTG);
 	USB0_INTEN = 0;

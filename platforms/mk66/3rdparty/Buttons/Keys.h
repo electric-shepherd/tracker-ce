@@ -56,6 +56,8 @@ class Keys
     void setOnHold(void (*funct)(uint8_t));
 
     uint8_t isButtonPressed(uint8_t n);
+    // USB keyboard (UsbKeyboardHost): the same press/release/hold path as a real key
+    void injectEvent(uint8_t button, bool pressed);
     inline uint8_t isButtonHold(uint8_t n) { return buttonPush[n] && holdFactor[n] > 0; }
 
     uint8_t keyInt = 0;

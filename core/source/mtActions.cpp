@@ -1,4 +1,5 @@
 #include "core/interface.h"
+#include "core/interfacePopups.h"
 #include "mtSleep.h"
 #include <stdint.h>
 
@@ -93,4 +94,13 @@ void onBatteryEmpty()
 void onBatteryLow()
 {
     mtInterface.showLowBatteryPopup();
+}
+
+//-----------------------------------------------------------------
+//---------------------|   USB KEYBOARD HOST   |-------------------
+//-----------------------------------------------------------------
+// Status messages from the platform's USB keyboard host (original Tracker).
+void onUsbHostStatus(const char* line1, const char* line2)
+{
+    mtPopups.show(0, line1, line2);
 }

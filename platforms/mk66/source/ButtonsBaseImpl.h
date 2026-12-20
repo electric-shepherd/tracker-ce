@@ -12,6 +12,7 @@ class ButtonsBaseImpl : public SwitchGroup
     virtual void setActionCallback(ActionType action, void (*callback)(uint8_t)) override;
     void disableInterrupts();
     bool update();
+    void injectEvent(uint8_t buttonIdx, bool pressed) { buttonsDriver.injectEvent(buttonIdx, pressed); }
 
   protected:
     Keys buttonsDriver;

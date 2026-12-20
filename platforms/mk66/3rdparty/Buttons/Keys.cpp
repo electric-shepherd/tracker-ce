@@ -177,6 +177,31 @@ void Keys::setOnHold(void (*funct)(uint8_t))
     onHold = funct;
 }
 
+void Keys::injectEvent(uint8_t button, bool pressed)
+{
+    if (button >= BUTTON_MAX)
+        return;
+
+    if (pressed)
+    {
+        if (buttonPush[button])
+            return;
+        holdTimeMs[button] = millis();
+        holdFactor[button] = 0;
+        if (onPush)
+            onPush(button);
+        buttonPush[button] = 1;
+    }
+    else
+    {
+        if (!buttonPush[button])
+            return;
+        if (onRelease)
+            onRelease(button);
+        buttonPush[button] = 0;
+    }
+}
+
 uint8_t Keys::isButtonPressed(uint8_t n)
 {
     return buttonPush[n];

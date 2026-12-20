@@ -1,6 +1,7 @@
 #include "PlatformImpl.h"
 #include "EEPROM.h"
 #include "PowerControl.h"
+#include "UsbKeyboardHost.h"
 #include "config.h"
 #include "core_pins.h"
 #include "pinout.h"
@@ -32,6 +33,7 @@ void PlatformImpl::update()
     fileSystem.update();
     //    }
     usb.update();
+    UsbKeyboardHost::update(this);
 }
 
 void PlatformImpl::setPowerMode(bool mode)

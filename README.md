@@ -1,5 +1,7 @@
 # Polyend Tracker Community Edition (CE)
 
+
+> **This fork:** the original Tracker (MK66) can use a **USB keyboard** on its USB-C port through a powered hub, with keys mapped to the Tracker's buttons, pads and encoder. It's experimental and off by default. See [`docs/usb_keyboard.md`](docs/usb_keyboard.md).
 Welcome to the **Polyend Tracker Community Edition** repository!
 
 Built directly from the original Polyend firmware source code, Tracker CE opens up the Polyend Tracker platform to musicians, sound designers, and developers around the world. Whether you are here to flash the latest Community Edition firmware, want to build your own idea on the Tracker, design custom themes and fonts, write Sample Editor plugins, or build new synthesizer engines, we are excited to have you here.

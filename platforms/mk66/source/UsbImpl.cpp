@@ -3,6 +3,7 @@
 #include "usb_desc.h"
 #include "usb_dev.h"
 #include "usb_msc.h"
+#include "UsbKeyboardHost.h"
 
 void UsbImpl::init()
 {
@@ -15,6 +16,12 @@ void UsbImpl::reset(void)
 
 void UsbImpl::update(void)
 {
+    if (UsbKeyboardHost::isActive())
+    {
+        resetRequested = false; // USB0 runs as a keyboard host: no device re-init
+        return;
+    }
+
     if (resetRequested)
     {
         resetRequested = false;
