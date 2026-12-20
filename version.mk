@@ -1,6 +1,7 @@
 # Polyend Tracker Community Edition (CE) Centralized Version Configuration
 
-EDITION_NAME := CE
+# unofficial USB keyboard fork, not a Polyend release
+EDITION_NAME := CEkb
 VER_ROOT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 BUILD_TAG    ?= $(shell git -C "$(VER_ROOT_DIR)" rev-parse --short=7 HEAD 2>/dev/null || date +"%Y%m%d")
 

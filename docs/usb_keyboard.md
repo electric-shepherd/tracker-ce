@@ -1,4 +1,8 @@
-# USB keyboard on the original Tracker (experimental)
+# USB keyboard on the original Tracker (experimental, unofficial)
+
+> **Unofficial.** This is a personal hobby experiment in a fork of Tracker CE. It's not
+> affiliated with, endorsed by, or supported by Polyend, and it isn't an official port
+> or release. Official firmware: [polyend/tracker-ce](https://github.com/polyend/tracker-ce).
 
 Experimental addition to Tracker CE: a USB keyboard on the USB-C port of the
 **original Tracker (MK66) only**.
@@ -75,6 +79,10 @@ either; another hub port did.
 ```
 make original        # needs agt/10.3 (GNU Arm 10.3-2021.10)
 ```
+
+Builds from this fork call themselves **CEkb** (`PolyendTracker_CEkb_<version>.ptf`, and
+`<version> CEkb` under Config > Firmware), so they can't be mistaken for official
+Polyend CE firmware.
 
 Changes against CE: `platforms/mk66/3rdparty/UsbHost/` (NXP host stack, BSD-3,
 `nxp/UPSTREAM` has the commit; `osa_tracker.c` is a non-blocking OSA; `usbkbd_host.c`
