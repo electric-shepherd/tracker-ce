@@ -1,32 +1,39 @@
-# Tracker CE: USB keyboard experiment (unofficial)
+# UNOFFICIAL: USB keyboard experiment for the original Polyend Tracker
 
-> **Unofficial personal fork. Not affiliated with, endorsed by, or supported by Polyend.**
-> It is not an official port, release or Polyend project. Polyend's official
-> Community Edition repository is **[polyend/tracker-ce](https://github.com/polyend/tracker-ce)**,
-> and official firmware is only available there and from Polyend. Don't contact
-> Polyend about anything in this fork.
+> [!WARNING]
+> **This is NOT an official Polyend repository, port, release or product.**
+> It's an unofficial personal experiment. Polyend doesn't make, endorse, review or
+> support it, and there are no releases, builds or support here.
+> **Don't contact Polyend about anything in this repository.**
 >
-> "Polyend" and "Tracker" are trademarks of Polyend Sp. z o.o., used here only to say
-> which hardware and source code this experiment is for.
+> **It exists only to add USB keyboard support to the original Tracker (MK66).**
+> Nothing else is changed.
+>
+> For the official Tracker Community Edition, go to
+> **[github.com/polyend/tracker-ce](https://github.com/polyend/tracker-ce)**.
 
-## What this is
+## What it adds
 
-A hobby experiment on top of Polyend's open-source Tracker CE code. It lets the
-**original Tracker (MK66) only** read a **USB keyboard** on its USB-C port, through a
-powered USB-C hub. Keys are mapped to the Tracker's buttons, pads and encoder. It's
-off by default, and is switched on by a file on the SD card.
+On the **original Tracker only** (not Tracker+ or Tracker Mini), a **USB keyboard** can
+work through a powered USB-C hub on the Tracker's USB-C port. Keys are mapped to the
+Tracker's buttons, pads and encoder. It's off unless a file named `.usbkeyboard` is in
+the SD card's root folder.
 
-* Details, key map, setup, risks and recovery: [`docs/usb_keyboard.md`](docs/usb_keyboard.md)
-* The changes are all on branch `usb-keyboard`, one commit on top of upstream `main`.
-* There are no builds, releases or support here. Build it yourself, at your own risk.
-  Read the disclaimer and the emergency-recovery steps in the upstream README first.
+How it works, the key map, setup, risks and recovery:
+[`docs/usb_keyboard.md`](docs/usb_keyboard.md).
 
-Anyone is welcome to reuse or build on this work, under the same terms as the rest of
-the source (see [`LICENSE`](LICENSE): MIT for the source, with Polyend's restrictions on
-selling firmware builds or clones). The bundled NXP USB host stack is BSD-3-Clause.
+## Before you use it
 
-## Upstream
+* **Use it at your own risk.** It's experimental, tested on one Tracker with one keyboard and hub.
+* **Build it yourself.** No firmware files are provided. Builds are named **CEkb**, not
+  CE, so they can't be mistaken for official firmware.
+* Read the warranty disclaimer and the emergency-recovery steps in Polyend's own README,
+  [`README.upstream.md`](README.upstream.md), before flashing anything.
 
-Everything else in this repository is Polyend's Tracker CE, unchanged. Polyend's own
-README, including its support and warranty disclaimer, is kept as
-[`README.upstream.md`](README.upstream.md).
+## Reuse and credit
+
+All the Tracker firmware source is Polyend's Tracker CE, used under its licence
+([`LICENSE`](LICENSE)). Anyone may reuse or build on the USB keyboard additions under
+the same terms. The bundled NXP USB host stack is BSD-3-Clause.
+"Polyend" and "Tracker" are trademarks of Polyend Sp. z o.o., named here only to say
+which hardware this is for.
