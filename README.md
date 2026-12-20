@@ -7,7 +7,9 @@
 > **Don't contact Polyend about anything in this repository.**
 >
 > **It exists only to add USB keyboard support to the original Tracker (MK66).**
-> Nothing else is changed.
+> Nothing else is changed. Sometimes, I just want to use a full sized keyboard. I thought
+> others may feel the same so I'm sharing here. A usb-c hub that will accept a keyboard and power
+> is required. 
 >
 > For the official Tracker Community Edition, go to
 > **[github.com/polyend/tracker-ce](https://github.com/polyend/tracker-ce)**.
